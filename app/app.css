@@ -1,0 +1,621 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Note: Geist + Geist Mono fonts are loaded via <link> in root.tsx to avoid CSS @import ordering issues with Tailwind v4 */
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   FONTS - Geist (shadcn-style)
+   ============================================ */
+
+@theme {
+  /* Font families */
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-display: 'Geist', 'Geist Fallback';
+}
+
+/* ============================================
+   DESIGN TOKENS - Dark Theme Default
+   ============================================ */
+
+html,
+body {
+  @apply bg-background text-foreground;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ============================================
+   COLOR PALETTE - Emerald accent on dark
+   ============================================ */
+
+:root {
+  --radius: 0.625rem;
+
+  /* Background - deep dark with slight cool undertone */
+  --background: oklch(0.07 0.003 285);
+  --foreground: oklch(0.98 0 0);
+
+  /* Cards - lifted charcoal gray. Kept well above --background (0.07, near
+     black) so cards, the filter bar and panels read as separate surfaces. */
+  --card: oklch(0.22 0.008 285);
+  --card-foreground: oklch(0.98 0 0);
+
+  /* Popover - matches card */
+  --popover: oklch(0.22 0.008 285);
+  --popover-foreground: oklch(0.98 0 0);
+
+  /* Primary - Emerald green (can be overridden by account branding) */
+  --primary: oklch(0.72 0.17 160);
+  --primary-foreground: oklch(0.15 0.03 160);
+
+  /* Secondary - for subtle backgrounds */
+  --secondary: oklch(0.15 0.008 285);
+  --secondary-foreground: oklch(0.98 0 0);
+
+  /* Muted - for section backgrounds (inset container) */
+  --muted: oklch(0.13 0.006 285);
+  --muted-foreground: oklch(0.8 0 0);
+
+  /* Accent - Same as primary */
+  --accent: oklch(0.72 0.17 160);
+  --accent-foreground: oklch(0.15 0.03 160);
+
+  /* Destructive - Red. Lifted above the light theme's red because the solid
+     fills always render at /60 on dark, while `text-destructive` icons and
+     copy sit directly on the near-black surfaces and need the extra
+     lightness to stay legible there. */
+  --destructive: oklch(0.72 0.19 25);
+
+  /* Borders - subtle but visible */
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --input-background: oklch(0.16 0.006 285);
+  --ring: oklch(0.556 0 0);
+
+  /* Charts */
+  --chart-1: oklch(0.72 0.17 160);
+  --chart-2: oklch(0.65 0.15 220);
+  --chart-3: oklch(0.75 0.12 80);
+  --chart-4: oklch(0.6 0.2 280);
+  --chart-5: oklch(0.7 0.18 30);
+
+  /* Sidebar - slightly elevated from background */
+  --sidebar: oklch(0.09 0.004 285);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.72 0.17 160);
+  --sidebar-primary-foreground: oklch(0.15 0.03 160);
+  --sidebar-accent: oklch(0.18 0.01 285);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.72 0.17 160);
+}
+
+/* Light theme override */
+.light {
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.55 0.2 160);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.2 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.55 0.2 160);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.55 0.22 27);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --input-background: oklch(1 0 0);
+  --ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.55 0.2 160);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.96 0 0);
+  --sidebar-accent-foreground: oklch(0.2 0 0);
+  --sidebar-border: oklch(0.9 0 0);
+  --sidebar-ring: oklch(0.55 0.2 160);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Pointer cursor for all interactive elements */
+  button,
+  [role="button"],
+  a,
+  select,
+  [role="combobox"],
+  [role="option"],
+  [role="listbox"],
+  [role="menuitem"],
+  [role="tab"],
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  /* Typography — shadcn/ui reference
+     https://ui.shadcn.com/docs/components/typography */
+  h1 {
+    @apply scroll-m-20 text-4xl font-extrabold tracking-tight;
+  }
+
+  h2 {
+    @apply scroll-m-20 text-3xl font-semibold tracking-tight first:mt-0;
+  }
+
+  h3 {
+    @apply scroll-m-20 text-2xl font-semibold tracking-tight;
+  }
+
+  h4 {
+    @apply scroll-m-20 text-xl font-semibold tracking-tight;
+  }
+
+  p {
+    @apply leading-7 [&:not(:first-child)]:mt-6;
+  }
+
+  blockquote {
+    @apply mt-6 border-l-2 pl-6 italic;
+  }
+
+  code {
+    @apply relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold;
+  }
+
+  small {
+    @apply text-sm font-medium leading-none;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+@layer utilities {
+
+  /* Glass morphism effect */
+  .glass {
+    @apply bg-card/50 backdrop-blur-md border border-border/50;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  z
+
+  /* Subtle glow effect */
+  .glow {
+    box-shadow: 0 0 20px oklch(0.72 0.17 160 / 20%);
+  }
+
+  .glow-sm {
+    box-shadow: 0 0 10px oklch(0.72 0.17 160 / 15%);
+  }
+
+  /* Staggered animation delays */
+  .stagger-1 {
+    animation-delay: 100ms;
+  }
+
+  .stagger-2 {
+    animation-delay: 200ms;
+  }
+
+  .stagger-3 {
+    animation-delay: 300ms;
+  }
+
+  .stagger-4 {
+    animation-delay: 400ms;
+  }
+
+  .stagger-5 {
+    animation-delay: 500ms;
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Themed scrollbar - matches the app theme */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  /* Card elevation shadow - optimized for dark theme */
+  .shadow-card {
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, 0.4),
+      0 0 1px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@layer utilities {
+
+  /* Fade in up animation for page reveals */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Subtle pulse for loading states */
+  .animate-subtle-pulse {
+    animation: subtle-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes subtle-pulse {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  /* Scale on hover */
+  .hover-scale {
+    @apply transition-transform duration-200;
+  }
+
+  .hover-scale:hover {
+    transform: scale(1.02);
+  }
+
+  /* Accordion animations */
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+
+  /* Safe area padding for iOS devices (notch, home indicator) */
+  .safe-area-pb {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-area-pt {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  /* Mobile sticky bar with backdrop blur */
+  .mobile-sticky-bar {
+    @apply fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-lg border-t border-border;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  /* Cart badge pop animation - triggers when count changes */
+  .animate-cart-badge-pop {
+    animation: cart-badge-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+
+  @keyframes cart-badge-pop {
+    0% {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+
+    50% {
+      transform: scale(1.2);
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+/* ============================================
+   PHONE INPUT STYLES
+   ============================================ */
+
+/* Phone input wrapper */
+.phone-input-wrapper {
+  position: relative;
+}
+
+/* Phone input container */
+.phone-input-container {
+  width: 100%;
+}
+
+/* Phone input field */
+.phone-input-field {
+  width: 100% !important;
+  height: 2.5rem !important;
+  padding: 0.5rem 0.75rem 0.5rem 3rem !important;
+  border-radius: calc(var(--radius) - 2px) !important;
+  border: 1px solid oklch(1 0 0 / 15%) !important;
+  background-color: oklch(0.11 0.005 285 / 50%) !important;
+  color: oklch(0.98 0 0) !important;
+  font-size: 0.875rem !important;
+  transition: all 0.2s !important;
+}
+
+.phone-input-field:focus {
+  outline: none !important;
+  border-color: oklch(0.72 0.17 160) !important;
+  box-shadow: 0 0 0 2px oklch(0.72 0.17 160 / 20%) !important;
+}
+
+.phone-input-field::placeholder {
+  color: oklch(0.65 0 0) !important;
+}
+
+/* Phone input button (country selector) */
+.phone-input-button {
+  border: none !important;
+  background-color: transparent !important;
+  border-right: 1px solid oklch(1 0 0 / 15%) !important;
+  border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px) !important;
+  padding: 0 0.25rem !important;
+  height: 2.5rem !important;
+}
+
+.phone-input-button:hover {
+  background-color: oklch(0.15 0.008 285) !important;
+}
+
+.phone-input-button:focus {
+  outline: none !important;
+}
+
+/* Phone input dropdown */
+.phone-input-dropdown {
+  background-color: oklch(0.18 0.01 285) !important;
+  border: 1px solid oklch(1 0 0 / 10%) !important;
+  border-radius: calc(var(--radius) - 2px) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  margin-top: 0.25rem !important;
+}
+
+.phone-input-dropdown .country {
+  padding: 0.5rem 0.75rem !important;
+  color: oklch(0.98 0 0) !important;
+  transition: background-color 0.2s !important;
+}
+
+.phone-input-dropdown .country:hover {
+  background-color: oklch(0.15 0.008 285) !important;
+}
+
+.phone-input-dropdown .country.highlight {
+  background-color: oklch(0.72 0.17 160 / 20%) !important;
+}
+
+.phone-input-dropdown .search {
+  background-color: oklch(0.15 0.008 285) !important;
+  border: 1px solid oklch(1 0 0 / 15%) !important;
+  color: oklch(0.98 0 0) !important;
+  padding: 0.5rem !important;
+  margin: 0.5rem !important;
+  border-radius: calc(var(--radius) - 4px) !important;
+}
+
+.phone-input-dropdown .search:focus {
+  outline: none !important;
+  border-color: oklch(0.72 0.17 160) !important;
+}
+
+/* ============================================
+   SEARCH INPUT STYLES - Webkit cancel button
+   ============================================ */
+
+/* Style the browser's native search cancel button (X icon) */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%236b7280' d='M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+input[type="search"]::-webkit-search-cancel-button:hover {
+  opacity: 1;
+}
+
+/* Light theme override - darker icon for light backgrounds */
+.light input[type="search"]::-webkit-search-cancel-button {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23374151' d='M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128 50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z'/%3E%3C/svg%3E");
+  opacity: 0.8;
+}
+
+.light input[type="search"]::-webkit-search-cancel-button:hover {
+  opacity: 1;
+}
+
+/* Light theme override */
+.light .phone-input-field {
+  background-color: oklch(0.99 0 0) !important;
+  color: oklch(0.15 0 0) !important;
+  border-color: oklch(0.9 0 0) !important;
+}
+
+.light .phone-input-field:focus {
+  border-color: oklch(0.55 0.2 160) !important;
+  box-shadow: 0 0 0 2px oklch(0.55 0.2 160 / 20%) !important;
+}
+
+.light .phone-input-button {
+  border-right-color: oklch(0.9 0 0) !important;
+}
+
+.light .phone-input-button:hover {
+  background-color: oklch(0.96 0 0) !important;
+}
+
+.light .phone-input-dropdown {
+  background-color: oklch(1 0 0) !important;
+  border-color: oklch(0.9 0 0) !important;
+}
+
+.light .phone-input-dropdown .country {
+  color: oklch(0.15 0 0) !important;
+}
+
+.light .phone-input-dropdown .country:hover {
+  background-color: oklch(0.96 0 0) !important;
+}
+
+.light .phone-input-dropdown .country.highlight {
+  background-color: oklch(0.55 0.2 160 / 20%) !important;
+}
+
+.light .phone-input-dropdown .search {
+  background-color: oklch(0.96 0 0) !important;
+  border-color: oklch(0.9 0 0) !important;
+  color: oklch(0.15 0 0) !important;
+}
+
+.light .phone-input-dropdown .search:focus {
+  border-color: oklch(0.55 0.2 160) !important;
+}

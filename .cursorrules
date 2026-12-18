@@ -1,0 +1,37 @@
+# Skutally Storefront - Cursor
+
+> See AGENTS.md for full agent instructions.
+> This file adds Cursor-specific @ references.
+
+## Quick References
+
+- @AGENTS.md - Main agent instructions
+- @docs/architecture.md - Full system architecture
+- @docs/component-patterns.md - shadcn/ui patterns
+- @docs/test-plans/ - Test documentation
+- @docs/troubleshooting/ - Known issues
+
+## Cursor Commands
+
+Available in `.cursor/commands/`:
+
+| Command | Purpose |
+|---------|---------|
+| `sign-me-in` | Quick test user login |
+| `split-uncommitted-changes` | PR splitting workflow |
+
+## Project Skills
+
+Available in `.agents/skills/`:
+
+| Skill | Trigger |
+|-------|---------|
+| `web-design-guidelines` | "review my UI", "check accessibility", "audit design" |
+
+## Critical Conventions
+
+1. **Icons**: Always `@phosphor-icons/react`, never Lucide or Heroicons
+2. **Fonts**: Clash Display + Archivo, never Inter/Roboto
+3. **Components**: shadcn/ui patterns from `app/components/ui/`
+4. **State**: Zustand stores in `app/lib/stores/`
+5. **API**: Storefront REST calls in `app/lib/rest/api.server.ts`

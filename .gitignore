@@ -1,0 +1,15 @@
+.DS_Store
+.env
+/node_modules/
+package-lock.json
+
+# React Router
+/.react-router/
+/build/
+
+# Cloudflare Workers. `.dev.vars` is where the Worker reads local secrets
+# (SKUTALLY_API_KEY, SKUTALLY_API_SECRET_KEY, SESSION_SECRET), so it must never
+# be committed. `.wrangler/` is local run state.
+.dev.vars
+.dev.vars.*
+/.wrangler/

@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "skutally-storefront",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  // Non-secret runtime variables that are the same for every deployment.
+  //
+  // Anything naming a particular store, SKUTALLY_REST_API_URL above all, is set
+  // per Worker in the Cloudflare dashboard rather than here, so that no store's
+  // host is committed and a fork does not inherit someone else's API.
+  // Secrets (SKUTALLY_API_KEY, SKUTALLY_API_SECRET_KEY, SESSION_SECRET, ...)
+  // are set the same way, or with `wrangler secret put`.
+  //
+  // `keep_vars` is what lets those dashboard variables survive a deploy.
+  // Without it, every `wrangler deploy` (including the automatic Cloudflare
+  // build after a merge) treats `vars` below as the complete list of plain-text
+  // variables and deletes any other Variable set in the dashboard, such as
+  // SKUTALLY_REST_API_URL. Secrets are never deleted either way.
+  "keep_vars": true,
+  "vars": {
+    "NODE_ENV": "production"
+  }
+}
